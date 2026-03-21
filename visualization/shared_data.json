@@ -1,0 +1,1510 @@
+{
+    "events": [
+        {
+            "agent": "ambulance",
+            "position": "Lane N1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:53.432363"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 7.41
+            },
+            "time": "2026-03-14 23:37:53.508849"
+        },
+        {
+            "agent": "police",
+            "position": "Lane W1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 5.19
+            },
+            "time": "2026-03-14 23:37:53.517148"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:53.547923"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane S1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 63.0
+            },
+            "time": "2026-03-14 23:37:53.569535"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane S0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 1.25
+            },
+            "time": "2026-03-14 23:37:53.586251"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:53.600809"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N0",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 5.19
+            },
+            "time": "2026-03-14 23:37:53.681692"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 63.0
+            },
+            "time": "2026-03-14 23:37:53.715287"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane S1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 63.0
+            },
+            "time": "2026-03-14 23:37:53.730670"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N1",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 7.41
+            },
+            "time": "2026-03-14 23:37:53.763244"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N0",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 5.19
+            },
+            "time": "2026-03-14 23:37:53.841419"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 44.1
+            },
+            "time": "2026-03-14 23:37:53.874656"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane S1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 63.0
+            },
+            "time": "2026-03-14 23:37:53.891108"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N0",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 5.19
+            },
+            "time": "2026-03-14 23:37:54.002453"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:54.034122"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane S1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 63.0
+            },
+            "time": "2026-03-14 23:37:54.051508"
+        },
+        {
+            "agent": "police",
+            "position": "Lane W0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:54.148724"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N0",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 5.19
+            },
+            "time": "2026-03-14 23:37:54.163369"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 63.0
+            },
+            "time": "2026-03-14 23:37:54.196321"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane S1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:54.214021"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane S1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 15.13
+            },
+            "time": "2026-03-14 23:37:54.218337"
+        },
+        {
+            "agent": "police",
+            "position": "Lane W0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 2.54
+            },
+            "time": "2026-03-14 23:37:54.312335"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 5.19
+            },
+            "time": "2026-03-14 23:37:54.326400"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 63.0
+            },
+            "time": "2026-03-14 23:37:54.359248"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane S1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:54.376463"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane S1",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:54.380929"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:54.392637"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 21.61
+            },
+            "time": "2026-03-14 23:37:54.485718"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N1",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 21.61
+            },
+            "time": "2026-03-14 23:37:54.518018"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane S1",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:54.535511"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:54.552975"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 30.87
+            },
+            "time": "2026-03-14 23:37:54.648755"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:54.682532"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane S1",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:54.699909"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:54.715388"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 30.87
+            },
+            "time": "2026-03-14 23:37:54.809058"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 30.87
+            },
+            "time": "2026-03-14 23:37:54.842032"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:54.859039"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:54.875226"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 44.1
+            },
+            "time": "2026-03-14 23:37:54.970707"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N1",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 10.59
+            },
+            "time": "2026-03-14 23:37:55.004453"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:55.022166"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:55.040164"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 63.0
+            },
+            "time": "2026-03-14 23:37:55.135322"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 44.1
+            },
+            "time": "2026-03-14 23:37:55.169686"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 30.87
+            },
+            "time": "2026-03-14 23:37:55.188342"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:55.205677"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 63.0
+            },
+            "time": "2026-03-14 23:37:55.303529"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N1",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 15.13
+            },
+            "time": "2026-03-14 23:37:55.338634"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 30.87
+            },
+            "time": "2026-03-14 23:37:55.355178"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:55.371093"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:55.468057"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 63.0
+            },
+            "time": "2026-03-14 23:37:55.500533"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 44.1
+            },
+            "time": "2026-03-14 23:37:55.517591"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 44.1
+            },
+            "time": "2026-03-14 23:37:55.533635"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:55.629164"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N1",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:55.661594"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 63.0
+            },
+            "time": "2026-03-14 23:37:55.677857"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N0",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 21.61
+            },
+            "time": "2026-03-14 23:37:55.694029"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 21.61
+            },
+            "time": "2026-03-14 23:37:55.789226"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N1",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:55.821241"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 63.0
+            },
+            "time": "2026-03-14 23:37:55.838462"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N0",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 30.87
+            },
+            "time": "2026-03-14 23:37:55.854997"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 21.61
+            },
+            "time": "2026-03-14 23:37:55.949685"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N1",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:55.982490"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:56.000223"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N0",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 30.87
+            },
+            "time": "2026-03-14 23:37:56.017473"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:56.162080"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N0",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:56.182438"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 21.61
+            },
+            "time": "2026-03-14 23:37:56.325115"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N0",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:56.342758"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 21.61
+            },
+            "time": "2026-03-14 23:37:56.487790"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N0",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:56.503350"
+        },
+        {
+            "agent": "police",
+            "position": "Lane N1",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:56.583498"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 30.87
+            },
+            "time": "2026-03-14 23:37:56.649381"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N0",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:56.666782"
+        },
+        {
+            "agent": "police",
+            "position": "Lane S1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:56.746643"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 30.87
+            },
+            "time": "2026-03-14 23:37:56.810290"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N0",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:56.828086"
+        },
+        {
+            "agent": "police",
+            "position": "Lane S1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:56.906227"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 44.1
+            },
+            "time": "2026-03-14 23:37:56.970487"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane N0",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:56.986916"
+        },
+        {
+            "agent": "police",
+            "position": "Lane S1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:57.064887"
+        },
+        {
+            "agent": "police",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:57.131545"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 7.41
+            },
+            "time": "2026-03-14 23:37:57.135961"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane S0",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:57.146657"
+        },
+        {
+            "agent": "police",
+            "position": "Lane S1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:57.227405"
+        },
+        {
+            "agent": "police",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:57.292381"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane S0",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:57.309544"
+        },
+        {
+            "agent": "police",
+            "position": "Lane S1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:57.388876"
+        },
+        {
+            "agent": "police",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 63.0
+            },
+            "time": "2026-03-14 23:37:57.454302"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane S0",
+            "action": "Change Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:57.470609"
+        },
+        {
+            "agent": "police",
+            "position": "Lane S1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 63.0
+            },
+            "time": "2026-03-14 23:37:57.549881"
+        },
+        {
+            "agent": "police",
+            "position": "Lane E1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 1.78
+            },
+            "time": "2026-03-14 23:37:57.615026"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane S0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:57.632151"
+        },
+        {
+            "agent": "police",
+            "position": "Lane S1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 44.1
+            },
+            "time": "2026-03-14 23:37:57.710694"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane S0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:57.791090"
+        },
+        {
+            "agent": "police",
+            "position": "Lane S1",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:57.872614"
+        },
+        {
+            "agent": "ambulance",
+            "position": "Lane S0",
+            "action": "Keep Lane",
+            "reward": 0.0,
+            "reason": "DRL policy decision",
+            "state": {
+                "speed_kmh": 90.0
+            },
+            "time": "2026-03-14 23:37:57.953899"
+        }
+    ],
+    "metrics": {
+        "speed": [
+            90.0,
+            90.0,
+            90.0,
+            90.0,
+            63.0,
+            63.0,
+            90.0,
+            90.0,
+            90.0,
+            90.0,
+            44.1,
+            90.0,
+            90.0,
+            90.0,
+            90.0,
+            90.0,
+            90.0,
+            21.61,
+            90.0,
+            44.1,
+            90.0,
+            90.0,
+            63.0,
+            30.87,
+            90.0,
+            90.0,
+            30.87,
+            90.0,
+            90.0,
+            63.0,
+            30.87,
+            90.0,
+            90.0,
+            30.87,
+            90.0,
+            90.0,
+            21.61,
+            44.1,
+            90.0,
+            90.0,
+            30.87,
+            90.0,
+            90.0,
+            90.0,
+            44.1,
+            90.0,
+            90.0,
+            44.1,
+            90.0,
+            90.0,
+            30.87,
+            44.1,
+            90.0,
+            90.0,
+            44.1,
+            90.0,
+            90.0,
+            10.59,
+            44.1,
+            90.0,
+            30.87,
+            63.0,
+            90.0,
+            90.0,
+            30.87,
+            44.1,
+            90.0,
+            30.87,
+            90.0,
+            90.0,
+            90.0,
+            10.59,
+            44.1,
+            90.0,
+            44.1,
+            90.0,
+            90.0,
+            90.0,
+            44.1,
+            44.1,
+            90.0,
+            44.1,
+            15.13,
+            90.0,
+            90.0,
+            15.13,
+            63.0,
+            90.0,
+            21.61,
+            63.0,
+            63.0,
+            90.0,
+            30.87,
+            21.61,
+            63.0,
+            90.0,
+            30.87,
+            90.0,
+            63.0,
+            44.1,
+            90.0,
+            7.41,
+            5.19,
+            90.0,
+            63.0,
+            1.25,
+            90.0,
+            5.19,
+            63.0,
+            63.0,
+            7.41,
+            5.19,
+            44.1,
+            63.0,
+            5.19,
+            90.0,
+            63.0,
+            90.0,
+            5.19,
+            63.0,
+            90.0,
+            15.13,
+            2.54,
+            5.19,
+            63.0,
+            90.0,
+            90.0,
+            90.0,
+            21.61,
+            21.61,
+            90.0,
+            90.0,
+            30.87,
+            90.0,
+            90.0,
+            90.0,
+            30.87,
+            30.87,
+            90.0,
+            90.0,
+            44.1,
+            10.59,
+            90.0,
+            90.0,
+            63.0,
+            44.1,
+            30.87,
+            90.0,
+            63.0,
+            15.13,
+            30.87,
+            90.0,
+            90.0,
+            63.0,
+            44.1,
+            44.1,
+            90.0,
+            90.0,
+            63.0,
+            21.61,
+            21.61,
+            90.0,
+            63.0,
+            30.87,
+            21.61,
+            90.0,
+            90.0,
+            30.87,
+            90.0,
+            90.0,
+            21.61,
+            90.0,
+            21.61,
+            90.0,
+            90.0,
+            30.87,
+            90.0,
+            90.0,
+            30.87,
+            90.0,
+            90.0,
+            44.1,
+            90.0,
+            90.0,
+            90.0,
+            7.41,
+            90.0,
+            90.0,
+            90.0,
+            90.0,
+            90.0,
+            63.0,
+            90.0,
+            63.0,
+            1.78,
+            90.0,
+            44.1,
+            90.0,
+            90.0,
+            90.0
+        ],
+        "throughput": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+        ]
+    }
+}

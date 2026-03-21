@@ -1,0 +1,23 @@
+# Virtual environments
+venv/
+
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Large files
+*.zip
+
+# Logs
+*.log
+
+# VS Code
+.vscode/
+
+# Tensorboard logs
+tensorboard/
+ppo_tensorboard/
+
+# System files
+.DS_Store
