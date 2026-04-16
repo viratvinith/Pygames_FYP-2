@@ -1,34 +1,56 @@
-import random
-import numpy as np
-
 import torch
 import torch.nn as nn
 import torch.optim as optim
+import numpy as np
 
 
 # ------------------------------------------------
-# Neural Network for Q-learning
+# Actor Network (Policy)
 # ------------------------------------------------
 
-class QNetwork(nn.Module):
+class Actor(nn.Module):
 
     def __init__(self, state_size, action_size):
 
-        super(QNetwork, self).__init__()
+        super(Actor, self).__init__()
 
-        self.fc1 = nn.Linear(state_size, 64)
-        self.fc2 = nn.Linear(64, 64)
-        self.fc3 = nn.Linear(64, action_size)
+        self.net = nn.Sequential(
+            nn.Linear(state_size, 64),
+            nn.ReLU(),
+            nn.Linear(64, 64),
+            nn.ReLU(),
+            nn.Linear(64, action_size),
+            nn.Softmax(dim=-1)
+        )
 
     def forward(self, x):
-
-        x = torch.relu(self.fc1(x))
-        x = torch.relu(self.fc2(x))
-        return self.fc3(x)
+        return self.net(x)
 
 
 # ------------------------------------------------
-# MARL Signal Agent
+# Critic Network (Centralized Value Function)
+# ------------------------------------------------
+
+class Critic(nn.Module):
+
+    def __init__(self, state_size):
+
+        super(Critic, self).__init__()
+
+        self.net = nn.Sequential(
+            nn.Linear(state_size, 64),
+            nn.ReLU(),
+            nn.Linear(64, 64),
+            nn.ReLU(),
+            nn.Linear(64, 1)
+        )
+
+    def forward(self, x):
+        return self.net(x)
+
+
+# ------------------------------------------------
+# Multi-Agent PPO (Shared Policy)
 # ------------------------------------------------
 
 class MARLAgent:
@@ -39,63 +61,96 @@ class MARLAgent:
         self.action_size = action_size
 
         self.gamma = 0.99
-        self.learning_rate = 0.001
-
-        self.epsilon = 1.0
-        self.epsilon_decay = 0.995
-        self.epsilon_min = 0.05
+        self.lr = 3e-4
+        self.eps_clip = 0.2
 
         self.device = torch.device("cpu")
 
-        self.model = QNetwork(state_size, action_size).to(self.device)
+        # Shared policy across all signal agents
+        self.actor = Actor(state_size, action_size).to(self.device)
 
-        self.optimizer = optim.Adam(self.model.parameters(), lr=self.learning_rate)
+        # Centralized critic
+        self.critic = Critic(state_size).to(self.device)
 
-        self.loss_fn = nn.MSELoss()
+        self.optimizer = optim.Adam(
+            list(self.actor.parameters()) + list(self.critic.parameters()),
+            lr=self.lr
+        )
 
     # ------------------------------------------------
 
     def act(self, state):
 
-        # epsilon-greedy exploration
+        state = torch.FloatTensor(state).to(self.device)
 
-        if random.random() < self.epsilon:
-            return random.randrange(self.action_size)
+        probs = self.actor(state)
+        dist = torch.distributions.Categorical(probs)
 
-        state = torch.FloatTensor(state).unsqueeze(0)
+        action = dist.sample()
 
-        with torch.no_grad():
-            q_values = self.model(state)
-
-        return torch.argmax(q_values).item()
+        return action.item(), dist.log_prob(action)
 
     # ------------------------------------------------
 
-    def train(self, state, action, reward, next_state):
+    def compute_returns(self, rewards):
 
-        state = torch.FloatTensor(state).unsqueeze(0)
-        next_state = torch.FloatTensor(next_state).unsqueeze(0)
+        returns = []
+        G = 0
 
-        reward = torch.FloatTensor([reward])
+        for r in reversed(rewards):
+            G = r + self.gamma * G
+            returns.insert(0, G)
 
-        # current Q value
-        q_values = self.model(state)
-        current_q = q_values[0][action]
+        return torch.tensor(returns, dtype=torch.float32)
 
-        # next Q value
-        with torch.no_grad():
-            next_q_values = self.model(next_state)
-            max_next_q = torch.max(next_q_values)
+    # ------------------------------------------------
 
-        target_q = reward + self.gamma * max_next_q
+    def train(self, states, actions, old_log_probs, rewards):
 
-        loss = self.loss_fn(current_q, target_q)
+        states = torch.FloatTensor(states).to(self.device)
+        actions = torch.LongTensor(actions).to(self.device)
+        old_log_probs = torch.stack(old_log_probs).to(self.device)
+
+        returns = self.compute_returns(rewards).to(self.device)
+
+        values = self.critic(states).squeeze()
+
+        advantages = returns - values.detach()
+
+        probs = self.actor(states)
+        dist = torch.distributions.Categorical(probs)
+
+        new_log_probs = dist.log_prob(actions)
+
+        ratio = torch.exp(new_log_probs - old_log_probs)
+
+        surr1 = ratio * advantages
+        surr2 = torch.clamp(ratio, 1 - self.eps_clip, 1 + self.eps_clip) * advantages
+
+        actor_loss = -torch.min(surr1, surr2).mean()
+
+        critic_loss = nn.MSELoss()(values, returns)
+
+        loss = actor_loss + 0.5 * critic_loss
 
         self.optimizer.zero_grad()
         loss.backward()
         self.optimizer.step()
 
-        # epsilon decay
+    # ------------------------------------------------
 
-        if self.epsilon > self.epsilon_min:
-            self.epsilon *= self.epsilon_decay
+    def save(self, path):
+
+        torch.save({
+            "actor": self.actor.state_dict(),
+            "critic": self.critic.state_dict()
+        }, path)
+
+    # ------------------------------------------------
+
+    def load(self, path):
+
+        checkpoint = torch.load(path, map_location=self.device)
+
+        self.actor.load_state_dict(checkpoint["actor"])
+        self.critic.load_state_dict(checkpoint["critic"])

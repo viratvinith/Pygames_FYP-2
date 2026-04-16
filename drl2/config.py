@@ -2,7 +2,7 @@
 # DRL2 TRAINING CONFIG
 # ======================================
 
-EPISODES = 12000
+EPISODES = 15000
 STEPS_PER_EPISODE = 300
 
 # model name (kept with drl2 prefix)

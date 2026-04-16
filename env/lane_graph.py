@@ -4,10 +4,12 @@ import random
 
 class LaneGraph:
 
-    def __init__(self, cx, cy):
+    def __init__(self, cx, cy, width, height):
 
         self.cx = cx
         self.cy = cy
+        self.width = width
+        self.height = height
 
         self.lanes = []
 
@@ -18,6 +20,10 @@ class LaneGraph:
         cx = self.cx
         cy = self.cy
 
+        half_w = self.width // 2
+        half_h = self.height // 2
+        spawn_offset = 100  # ensures vehicles spawn outside screen
+
         lane_w = 65
 
         # lane centers
@@ -25,20 +31,20 @@ class LaneGraph:
         inner = 32
 
         # SOUTH → NORTH
-        s0 = Lane((cx-outer, cy+400),(cx-outer, cy-400),"S0")
-        s1 = Lane((cx-inner, cy+400),(cx-inner, cy-400),"S1")
+        s0 = Lane((cx-outer, cy + half_h + spawn_offset), (cx-outer, cy - half_h - spawn_offset), "S0")
+        s1 = Lane((cx-inner, cy + half_h + spawn_offset), (cx-inner, cy - half_h - spawn_offset), "S1")
 
         # NORTH → SOUTH
-        n0 = Lane((cx+outer, cy-400),(cx+outer, cy+400),"N0")
-        n1 = Lane((cx+inner, cy-400),(cx+inner, cy+400),"N1")
+        n0 = Lane((cx+outer, cy - half_h - spawn_offset), (cx+outer, cy + half_h + spawn_offset), "N0")
+        n1 = Lane((cx+inner, cy - half_h - spawn_offset), (cx+inner, cy + half_h + spawn_offset), "N1")
 
         # WEST → EAST
-        w0 = Lane((cx - 520, cy - outer), (cx + 520, cy - outer), "W0")
-        w1 = Lane((cx - 520, cy - inner), (cx + 520, cy - inner), "W1")
+        w0 = Lane((cx - half_w - spawn_offset, cy - outer), (cx + half_w + spawn_offset, cy - outer), "W0")
+        w1 = Lane((cx - half_w - spawn_offset, cy - inner), (cx + half_w + spawn_offset, cy - inner), "W1")
 
         # EAST → WEST
-        e0 = Lane((cx + 520, cy + outer), (cx - 520, cy + outer), "E0")
-        e1 = Lane((cx + 520, cy + inner), (cx - 520, cy + inner), "E1")
+        e0 = Lane((cx + half_w + spawn_offset, cy + outer), (cx - half_w - spawn_offset, cy + outer), "E0")
+        e1 = Lane((cx + half_w + spawn_offset, cy + inner), (cx - half_w - spawn_offset, cy + inner), "E1")
 
         self.lanes = [s0,s1,n0,n1,w0,w1,e0,e1]
 

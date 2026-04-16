@@ -18,10 +18,10 @@ class EMVEnvironment(gym.Env):
 
         self.sim = Simulation(1024, 768)
 
-        # 4 actions: keep, lane change, brake, accelerate
+        # Action space: keep, lane change, brake, accelerate
         self.action_space = gym.spaces.Discrete(4)
 
-        # 9-feature state vector
+        # State space (10 features)
         self.observation_space = gym.spaces.Box(
             low=0,
             high=1,
@@ -39,16 +39,17 @@ class EMVEnvironment(gym.Env):
         super().reset(seed=seed)
 
         self.sim = Simulation(1024, 768)
-
         self.step_count = 0
 
-        # choose random vehicle-controller pair as training agent
         v, c = random.choice(self.sim.vehicles)
 
         self.agent_vehicle = v
         self.agent_controller = c
 
-        state = self.encoder.encode(self.agent_controller, self.sim.vehicles)
+        state = self.encoder.encode(
+            self.agent_controller,
+            self.sim.vehicles
+        )
 
         return state.astype(np.float32), {}
 
@@ -61,20 +62,43 @@ class EMVEnvironment(gym.Env):
         prev_x = self.agent_vehicle.x
         prev_y = self.agent_vehicle.y
 
-        # apply action
+        ctrl = self.agent_controller
+
+        # --------------------------------
+        # APPLY ACTION ON CONTROLLER
+        # --------------------------------
+
         if action == 1:
-            self.agent_vehicle.speed *= 1.2
+            # lane change handled internally by controller logic
+            pass
 
         elif action == 2:
-            self.agent_vehicle.speed *= 0.7
+            ctrl.current_speed *= 0.7
 
         elif action == 3:
-            self.agent_vehicle.speed *= 1.3
+            ctrl.current_speed = min(
+                ctrl.current_speed * 1.3,
+                ctrl.desired_speed * 2.0
+            )
 
-        # advance simulation
+        # --------------------------------
+        # ADVANCE SIMULATION
+        # --------------------------------
+
         self.sim.update()
 
-        state = self.encoder.encode(self.agent_controller, self.sim.vehicles)
+        # --------------------------------
+        # GET STATE
+        # --------------------------------
+
+        state = self.encoder.encode(
+            self.agent_controller,
+            self.sim.vehicles
+        )
+
+        # --------------------------------
+        # COMPUTE REWARD
+        # --------------------------------
 
         reward = self.reward_fn.compute(
             self.agent_vehicle,

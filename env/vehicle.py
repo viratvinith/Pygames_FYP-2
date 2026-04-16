@@ -39,6 +39,12 @@ class Vehicle:
         self.blocked_time = 0
 
         # --------------------------------------------------
+        # NEW: AV Response message flags
+
+        self.response_sent = False
+        self.was_yielding = False
+
+        # --------------------------------------------------
         # Only load images if NOT training
 
         if not TRAINING_MODE:

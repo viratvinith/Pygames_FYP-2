@@ -1,37 +1,24 @@
-# rl/trainer.py
-
 import numpy as np
 import os
 import torch
 
 from rl.traffic_env import TrafficEnv
 from rl.marl_agent import MARLAgent
-from rl.replay_buffer import ReplayBuffer
 
 
 class Trainer:
 
     def __init__(self):
 
-        # environment
         self.env = TrafficEnv()
 
-        # state + action sizes
-        self.state_size = 12
+        self.state_size = 14   # updated after state encoder changes
         self.action_size = 3
 
-        # MARL agents (4 signals)
-        self.agents = [
-            MARLAgent(self.state_size, self.action_size),
-            MARLAgent(self.state_size, self.action_size),
-            MARLAgent(self.state_size, self.action_size),
-            MARLAgent(self.state_size, self.action_size)
-        ]
+        # shared multi-agent policy
+        self.agent = MARLAgent(self.state_size, self.action_size)
 
-        # replay memory
-        self.buffer = ReplayBuffer(capacity=10000)
-
-        self.batch_size = 64
+        self.num_agents = 4   # 4 signals
 
     # ------------------------------------------------
 
@@ -46,54 +33,54 @@ class Trainer:
             total_reward = 0
             done = False
 
+            # storage for PPO update
+            states = []
+            actions = []
+            log_probs = []
+            rewards = []
+
             while not done:
 
-                actions = []
+                agent_actions = []
+                agent_log_probs = []
 
-                # each agent decides action
-                for agent in self.agents:
-                    action = agent.act(state)
-                    actions.append(action)
+                # each signal agent acts independently
+                for _ in range(self.num_agents):
 
-                # simple coordination: choose majority action
-                action = max(set(actions), key=actions.count)
+                    action, log_prob = self.agent.act(state)
+
+                    agent_actions.append(action)
+                    agent_log_probs.append(log_prob)
+
+                # coordination across signals (consensus-based)
+                action = max(set(agent_actions), key=agent_actions.count)
 
                 next_state, reward, done, _ = self.env.step(action)
 
                 # store experience
-                self.buffer.push(state, action, reward, next_state)
+                states.append(state)
+                actions.append(action)
+                log_probs.append(agent_log_probs[0])
+                rewards.append(reward)
 
                 state = next_state
                 total_reward += reward
 
-                # train agents if enough samples
-                if len(self.buffer) >= self.batch_size:
+            # ------------------------------------------------
+            # POLICY UPDATE (CENTRALIZED TRAINING)
+            # ------------------------------------------------
 
-                    states, actions_b, rewards, next_states = \
-                        self.buffer.sample(self.batch_size)
-
-                    for i in range(self.batch_size):
-
-                        for agent in self.agents:
-                            agent.train(
-                                states[i],
-                                actions_b[i],
-                                rewards[i],
-                                next_states[i]
-                            )
+            self.agent.train(states, actions, log_probs, rewards)
 
             print(f"Episode {episode}  Reward: {total_reward}")
 
         # ------------------------------------------------
-        # SAVE TRAINED MODEL
+        # SAVE MODEL
         # ------------------------------------------------
 
         os.makedirs("models", exist_ok=True)
 
-        torch.save(
-            self.agents[0].model.state_dict(),
-            "models/signal_agent.pth"
-        )
+        self.agent.save("models/signal_mappo.pth")
 
         print("\nTraining finished.")
-        print("Model saved to: models/signal_agent.pth")
+        print("Model saved to: models/signal_mappo.pth")

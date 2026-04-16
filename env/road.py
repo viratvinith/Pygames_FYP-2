@@ -12,6 +12,7 @@ class Road:
         self.cy = height // 2
 
         self.road_width = 260
+        self.lane_width = 65
 
         self.font = pygame.font.SysFont("Arial", 14)
         self.big_font = pygame.font.SysFont("Arial", 15, True)
@@ -21,10 +22,10 @@ class Road:
         self.blink_timer = pygame.time.get_ticks()
 
         # SAFE ZONE VARIABLES
-        self.SAFE_LEFT_OFFSET = 280
-        self.SAFE_RIGHT_OFFSET = 280
-        self.SAFE_TOP_OFFSET = 220
-        self.SAFE_BOTTOM_OFFSET = 220
+        self.SAFE_LEFT_OFFSET = 360
+        self.SAFE_RIGHT_OFFSET = 360
+        self.SAFE_TOP_OFFSET = 260
+        self.SAFE_BOTTOM_OFFSET = 260
 
         # EMV MESSAGE SYSTEM
         self.messages = {
@@ -299,10 +300,10 @@ class Road:
 
         boards=[
 
-            ("GandhiMandapam Road",(20,cy-edge-140),"H",("W0","W1")),
-            ("Anna Salai",(self.width-180,cy-edge+270),"H",("E0","E1")),
-            ("kotturpuram Road",(cx-edge-165,5),"TOP",("N0","N1")),
-            ("Sardar Patel Road",(cx-edge-170,self.height-160),"BOTTOM",("S0","S1"))
+            ("Abharna Shree",(20,cy-edge-140),"H",("W0","W1")),
+            ("Vinith",(self.width-180,cy-edge+270),"H",("E0","E1")),
+            ("Abishek",(cx-edge-165,5),"TOP",("N0","N1")),
+            ("Aravind",(cx-edge-170,self.height-160),"BOTTOM",("S0","S1"))
 
         ]
 
@@ -318,7 +319,7 @@ class Road:
     def draw_observation_panel(self,screen,ev_data,lane_stats):
 
         panel_w=260
-        panel_h=130
+        panel_h=200
 
         x=self.width-panel_w-15
         y=5
@@ -326,75 +327,27 @@ class Road:
         pygame.draw.rect(screen,(0,0,0),(x,y,panel_w,panel_h))
         pygame.draw.rect(screen,(255,0,0),(x,y,panel_w,panel_h),2)
 
-        header=(0,255,255)
         label=(255,215,0)
         value=(0,255,0)
 
-        title=self.big_font.render("EVALUATION METRICS",True,(0,255,0))
+        title=self.big_font.render("QoS METRICS",True,(0,255,0))
         screen.blit(title,(x+8,y+5))
 
-        # column headers (smaller font)
-        screen.blit(self.metric_font.render("Metric",True,header),(x+10,y+35))
-        screen.blit(self.metric_font.render("M-H",True,header),(x+90,y+35))
-        screen.blit(self.metric_font.render("M-V",True,header),(x+140,y+35))
-        screen.blit(self.metric_font.render("N-H",True,header),(x+190,y+35))
-        screen.blit(self.metric_font.render("N-V",True,header),(x+230,y+35))
+        q = ev_data.get("qos_display", {})
 
-        pygame.draw.line(screen,(0,200,200),(x+5,y+50),(x+panel_w-5,y+50),1)
+        yy=y+40
 
-        marl=ev_data.get("marl_metrics",{})
-        base=ev_data.get("baseline_metrics",{})
-
-        def avg(v):
-            return round(sum(v)/len(v),1) if v else 0
-
-        # -------------------------
-        # SPEED (km/h)
-        # -------------------------
-
-        mh_speed=avg(marl.get("horizontal",{}).get("speed",[]))
-        mv_speed=avg(marl.get("vertical",{}).get("speed",[]))
-        nh_speed=base.get("horizontal",{}).get("speed",0)
-        nv_speed=base.get("vertical",{}).get("speed",0)
-
-        # -------------------------
-        # TIME (seconds)
-        # -------------------------
-
-        mh_time=avg(marl.get("horizontal",{}).get("time",[]))
-        mv_time=avg(marl.get("vertical",{}).get("time",[]))
-        nh_time=base.get("horizontal",{}).get("time",0)
-        nv_time=base.get("vertical",{}).get("time",0)
-
-        # -------------------------
-        # EFFICIENCY %
-        # -------------------------
-
-        def efficiency(marl, baseline):
-            if marl == 0:
-                return 0
-            return round(((marl - baseline) / marl) * 100, 1)
-
-        eff_h = efficiency(mh_speed,nh_speed)
-        eff_v = efficiency(mv_speed,nv_speed)
-
-        rows=[
-            ("Speed",mh_speed,mv_speed,nh_speed,nv_speed),
-            ("Time",mh_time,mv_time,nh_time,nv_time),
-            ("Eff%",eff_h,eff_v,0,0)
+        qos_rows = [
+            ("Range (R)", f"{q.get('R', 0)} m"),
+            ("Carrier (σ)", f"{q.get('sigma', 0)}"),
+            ("Packet (λ)", f"{q.get('lambda', 0)} msg/s"),
+            ("Contention", f"{q.get('Wc', 0)} ms")
         ]
 
-        yy=y+60
-
-        for r in rows:
-
-            screen.blit(self.metric_font.render(r[0],True,label),(x+10,yy))
-            screen.blit(self.metric_font.render(str(r[1]),True,value),(x+90,yy))
-            screen.blit(self.metric_font.render(str(r[2]),True,value),(x+140,yy))
-            screen.blit(self.metric_font.render(str(r[3]),True,value),(x+190,yy))
-            screen.blit(self.metric_font.render(str(r[4]),True,value),(x+230,yy))
-
-            yy+=20
+        for metric_name, metric_value in qos_rows:
+            screen.blit(self.metric_font.render(metric_name, True, label), (x + 10, yy))
+            screen.blit(self.metric_font.render(metric_value, True, value), (x + 140, yy))
+            yy += 30
 
     # --------------------------------------------------
 
